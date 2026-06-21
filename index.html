@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивное КП - Финансовый директор</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .hidden-block { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .excel-table { font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <main class="max-w-4xl mx-auto p-6 md:p-12">
+        
+        <!-- hero секция -->
+        <header class="text-center mb-16 fade-in">
+            <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">системный подход к бизнесу</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-6 leading-tight">
+                Наведу порядок в финансах <br> <span class="text-blue-600">за 30 дней</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Выйдите из операционки и принимайте решения на основе точных цифр, а не интуиции. Перевожу учет из хаоса Excel в прозрачные дашборды.
+            </p>
+        </header>
+
+        <!-- шаг 1: квиз -->
+        <section id="step1" class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-100 fade-in">
+            <h2 class="text-2xl font-bold mb-6 text-center">Шаг 1: какая ваша главная проблема сейчас?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Карточка 1 -->
+                <div class="border-2 border-slate-200 rounded-xl overflow-hidden transition-all group" id="card-prob-1">
+                    <button onclick="selectProblem(1, 'Деньги есть, а прибыли нет')" class="w-full p-6 text-left hover:bg-blue-50 focus:outline-none">
+                        <div class="text-3xl mb-3">💸</div>
+                        <h3 class="font-bold mb-2 group-hover:text-blue-700">Слепое управление</h3>
+                        <p class="text-sm text-slate-500">деньги на счетах есть, но реальная чистая прибыль неизвестна.</p>
+                    </button>
+                    <div id="sol-1" class="hidden bg-blue-600 text-white p-6 text-sm">
+                        <span class="font-bold">решение:</span> внедрение отчета о прибылях и убытках (ОПиУ) по методу начисления. вы увидите реальную маржу по каждому направлению, а не просто движение денег.
+                    </div>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="border-2 border-slate-200 rounded-xl overflow-hidden transition-all group" id="card-prob-2">
+                    <button onclick="selectProblem(2, 'Отчеты собираются неделями')" class="w-full p-6 text-left hover:bg-blue-50 focus:outline-none">
+                        <div class="text-3xl mb-3">⏳</div>
+                        <h3 class="font-bold mb-2 group-hover:text-blue-700">Долгие отчеты</h3>
+                        <p class="text-sm text-slate-500">пока бухгалтер сводит P&L, данные уже становятся неактуальными.</p>
+                    </button>
+                    <div id="sol-2" class="hidden bg-blue-600 text-white p-6 text-sm">
+                        <span class="font-bold">решение:</span> автоматизация потоков из 1С и банков напрямую в BI-систему. данные обновляются ежедневно, отчет собирается без участия бухгалтера.
+                    </div>
+                </div>
+                <!-- Карточка 3 -->
+                <div class="border-2 border-slate-200 rounded-xl overflow-hidden transition-all group" id="card-prob-3">
+                    <button onclick="selectProblem(3, 'Страх кассового разрыва')" class="w-full p-6 text-left hover:bg-blue-50 focus:outline-none">
+                        <div class="text-3xl mb-3">📉</div>
+                        <h3 class="font-bold mb-2 group-hover:text-blue-700">Риск разрыва</h3>
+                        <p class="text-sm text-slate-500">непонятно, сколько можно вытащить дивидендов без ущерба бизнесу.</p>
+                    </button>
+                    <div id="sol-3" class="hidden bg-blue-600 text-white p-6 text-sm">
+                        <span class="font-bold">решение:</span> внедрение платежного календаря. вы будете видеть прогнозируемый минус за 2-4 недели и успеете перераспределить платежи без дорогих кредитов.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- скрытый контент (показывается после квиза) -->
+        <div id="main-content" class="hidden-block">
+            
+            <div class="bg-blue-50 rounded-lg p-4 mb-8 text-blue-800 text-center font-medium fade-in">
+                Вы выбрали проблему: <span id="selected-problem" class="font-bold"></span>. Я знаю, как это решить.
+            </div>
+
+            <!-- шаг 2: калькулятор -->
+            <section class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-100 fade-in">
+                <h2 class="text-2xl font-bold mb-2">Шаг 2: калькулятор скрытых потерь</h2>
+                <p class="text-slate-500 mb-6 text-sm">внимание: это гипотеза. расчет строится на стоимости капитала (20% годовых) и вероятной потере маржи из-за несвоевременных решений.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                    <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <label class="block">
+                            <span class="text-slate-700 text-sm font-medium">Оборот в месяц (млн руб): <span id="rev-val" class="font-bold text-blue-600">10</span></span>
+                            <input type="range" id="revenue" min="1" max="100" value="10" class="w-full mt-2 accent-blue-600" oninput="calculateLoss()">
+                        </label>
+                        <label class="block">
+                            <span class="text-slate-700 text-sm font-medium">Рентабельность (%): <span id="margin-val" class="font-bold text-blue-600">15</span></span>
+                            <input type="range" id="margin" min="1" max="50" value="15" class="w-full mt-2 accent-blue-600" oninput="calculateLoss()">
+                        </label>
+                        <label class="block">
+                            <span class="text-slate-700 text-sm font-medium">Заморожено в дебиторке/складе (%): <span id="frozen-val" class="font-bold text-blue-600">30</span></span>
+                            <input type="range" id="frozen" min="5" max="80" value="30" class="w-full mt-2 accent-blue-600" oninput="calculateLoss()">
+                        </label>
+                        <label class="block">
+                            <span class="text-slate-700 text-sm font-medium">Дней на сборку отчета: <span id="days-val" class="font-bold text-blue-600">14</span></span>
+                            <input type="range" id="days" min="1" max="30" value="14" class="w-full mt-2 accent-blue-600" oninput="calculateLoss()">
+                        </label>
+                    </div>
+                    <div class="lg:col-span-2 bg-slate-900 text-white rounded-xl p-6 text-center shadow-lg transform transition-transform hover:scale-105 flex flex-col justify-center h-full">
+                        <div class="text-sm text-slate-400 mb-2">цена управленческой задержки:</div>
+                        <div class="text-4xl font-extrabold text-red-400 mb-2" id="loss-result">~ 0 ₽</div>
+                        <div class="text-xs text-slate-500 text-left mt-4 border-t border-slate-700 pt-4">
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>обслуживание замороженного капитала: <span id="loss-capital">0</span> ₽</li>
+                                <li>потеря маржи из-за слепоты: <span id="loss-margin">0</span> ₽</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- шаг 3: песочница -->
+            <section class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-100 fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Шаг 3: из хаоса в систему</h2>
+                    <div class="bg-slate-100 p-1 rounded-lg inline-flex">
+                        <button id="btn-excel" onclick="toggleView('excel')" class="px-4 py-2 rounded-md bg-white shadow text-sm font-medium transition-all">Excel-хаос</button>
+                        <button id="btn-bi" onclick="toggleView('bi')" class="px-4 py-2 rounded-md text-slate-500 text-sm font-medium transition-all">Power BI</button>
+                    </div>
+                </div>
+
+                <div id="view-excel" class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto excel-table text-slate-400 h-64">
+                    <table class="w-full text-left">
+                        <tr><th>Дата</th><th>Контрагент</th><th>Сумма</th><th>Статья</th><th>Статус</th></tr>
+                        <tr><td>01.10</td><td>ООО Ромашка</td><td>#ЗНАЧ!</td><td>неясно</td><td>ошибка ссылки</td></tr>
+                        <tr><td>02.10</td><td>ИП Иванов</td><td>150000</td><td>-</td><td>в обработке...</td></tr>
+                        <tr><td>03.10</td><td>#ССЫЛКА</td><td>-50000</td><td>Налоги</td><td>?</td></tr>
+                        <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+                        <tr><td>Итого:</td><td></td><td class="text-red-500 font-bold">ОШИБКА ЦИКЛА</td><td></td><td></td></tr>
+                    </table>
+                    <div class="mt-8 text-center text-slate-500 italic">"бухгалтер разбирается с этим 3 дня..."</div>
+                </div>
+
+                <div id="view-bi" class="hidden-block h-64 w-full relative">
+                    <canvas id="biChart"></canvas>
+                </div>
+            </section>
+
+            <!-- шаг 4: дорожная карта -->
+            <section class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-100 fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-center">Шаг 4: прозрачный план внедрения за 30 дней</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                    <!-- Линия коннектора (только для десктопа) -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-blue-100 -z-10 transform -translate-y-1/2"></div>
+                    
+                    <div class="bg-white border-2 border-blue-100 rounded-xl p-4 text-center hover:border-blue-500 transition-colors bg-opacity-90">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-3 shadow-md">1</div>
+                        <h4 class="font-bold text-sm mb-1">Аудит</h4>
+                        <p class="text-xs text-slate-500">артефакт: схема текущего хаоса и узких мест.</p>
+                    </div>
+                    <div class="bg-white border-2 border-blue-100 rounded-xl p-4 text-center hover:border-blue-500 transition-colors bg-opacity-90">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-3 shadow-md">2</div>
+                        <h4 class="font-bold text-sm mb-1">Справочники</h4>
+                        <p class="text-xs text-slate-500">артефакт: единая архитектура статей ДДС и ОПиУ.</p>
+                    </div>
+                    <div class="bg-white border-2 border-blue-100 rounded-xl p-4 text-center hover:border-blue-500 transition-colors bg-opacity-90">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-3 shadow-md">3</div>
+                        <h4 class="font-bold text-sm mb-1">Автоматизация</h4>
+                        <p class="text-xs text-slate-500">артефакт: интеграция 1С/банка с BI-системой.</p>
+                    </div>
+                    <div class="bg-white border-2 border-blue-100 rounded-xl p-4 text-center hover:border-blue-500 transition-colors bg-opacity-90">
+                        <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-3 shadow-md">4</div>
+                        <h4 class="font-bold text-sm mb-1">Запуск</h4>
+                        <p class="text-xs text-slate-500">артефакт: готовые 3 отчета (ДДС, ОПиУ, Баланс).</p>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-center gap-6 text-sm text-slate-600">
+                    <div class="flex items-center gap-2"><span class="font-bold text-xl text-slate-800">25+</span> лет в финансах</div>
+                    <div class="flex items-center gap-2"><span class="font-bold text-xl text-slate-800">8</span> лет финдир в малом бизнесе</div>
+                </div>
+            </section>
+
+            <!-- шаг 5: фильтр и калькулятор тарифа -->
+            <section class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-100 fade-in">
+                <div id="readiness-check">
+                    <h2 class="text-2xl font-bold mb-4">Шаг 5: проверка на совместимость</h2>
+                    <p class="text-slate-500 mb-6 text-sm">я не продаю дашборды ради дашбордов. чтобы система работала, нужны три условия. отметьте галочками, если это про вас:</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <label class="flex items-center space-x-4 p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" class="w-6 h-6 text-blue-600 rounded border-gray-300 focus:ring-blue-500 ready-cb" onchange="checkReadiness()">
+                            <span class="font-medium text-slate-700">есть операционная деятельность и регулярная выручка.</span>
+                        </label>
+                        <label class="flex items-center space-x-4 p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" class="w-6 h-6 text-blue-600 rounded border-gray-300 focus:ring-blue-500 ready-cb" onchange="checkReadiness()">
+                            <span class="font-medium text-slate-700">есть первичные данные: учетная база (1С, МойСклад) или банковские выписки.</span>
+                        </label>
+                        <label class="flex items-center space-x-4 p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" class="w-6 h-6 text-blue-600 rounded border-gray-300 focus:ring-blue-500 ready-cb" onchange="checkReadiness()">
+                            <span class="font-medium text-slate-700">я готов(а) менять внутренние процессы, если они мешают учету.</span>
+                        </label>
+                    </div>
+                    
+                    <div id="lock-message" class="text-amber-600 text-sm font-medium flex items-center gap-2">
+                        <span>🔒</span> отметьте все пункты, чтобы открыть расчет стоимости.
+                    </div>
+                </div>
+
+                <!-- Конструктор тарифов (изначально скрыт) -->
+                <div id="tariff-builder" class="hidden opacity-0 transition-opacity duration-700 mt-8 pt-8 border-t border-slate-200">
+                    <h3 class="text-xl font-bold mb-6">Соберите архитектуру под себя</h3>
+                    <p class="text-xs text-slate-400 mb-6 uppercase tracking-wider">предварительный расчет (гипотеза)</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Базовый выбор -->
+                        <div class="md:col-span-2 space-y-4">
+                            <h4 class="font-bold text-slate-700">1. формат системы (выберите один):</h4>
+                            
+                            <label class="flex flex-col p-4 border-2 border-blue-500 bg-blue-50 rounded-xl cursor-pointer transition tariff-base-label">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="base_tariff" value="150000" class="w-5 h-5 text-blue-600" checked onchange="updateTariffUI()">
+                                        <span class="font-bold">Базовый порядок</span>
+                                    </div>
+                                    <span class="font-bold text-blue-700">150 000 ₽</span>
+                                </div>
+                                <p class="text-sm text-slate-600 ml-8">аудит, методология, настройка 3 главных отчетов (ДДС, ОПиУ, Баланс) в сводных таблицах Google/Excel.</p>
+                            </label>
+
+                            <label class="flex flex-col p-4 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-blue-300 transition tariff-base-label">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="base_tariff" value="300000" class="w-5 h-5 text-blue-600" onchange="updateTariffUI()">
+                                        <span class="font-bold">Power BI Автоматизация</span>
+                                    </div>
+                                    <span class="font-bold text-slate-700">300 000 ₽</span>
+                                </div>
+                                <p class="text-sm text-slate-500 ml-8">база + интеграция по API с вашими базами, создание интерактивных дашбордов для телефона и ПК.</p>
+                            </label>
+
+                            <h4 class="font-bold text-slate-700 mt-6">2. надстройки (опционально):</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-start space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                    <input type="checkbox" value="50000" class="mt-1 w-4 h-4 text-blue-600 rounded addon-cb" onchange="calculateTotal()">
+                                    <div class="text-sm">
+                                        <span class="font-bold block">Группа компаний</span>
+                                        <span class="text-slate-500 text-xs">консолидация 2+ юрлиц</span>
+                                        <span class="text-blue-600 block mt-1">+ 50 000 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                    <input type="checkbox" value="80000" class="mt-1 w-4 h-4 text-blue-600 rounded addon-cb" onchange="calculateTotal()">
+                                    <div class="text-sm">
+                                        <span class="font-bold block">Финмодель</span>
+                                        <span class="text-slate-500 text-xs">сценарное планирование на год</span>
+                                        <span class="text-blue-600 block mt-1">+ 80 000 ₽</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Итог -->
+                        <div class="bg-slate-900 rounded-xl p-6 text-white flex flex-col h-full justify-between">
+                            <div>
+                                <div class="text-sm text-slate-400 mb-1">Ориентировочный бюджет:</div>
+                                <div class="text-4xl font-extrabold text-white mb-4" id="tariff-total">150 000 ₽</div>
+                                <div class="text-xs text-slate-400 border-t border-slate-700 pt-4">
+                                    <p class="mb-2">внедрение занимает в среднем от 4 до 6 недель в зависимости от бардака в исходниках.</p>
+                                    <p>дальнейшее сопровождение (финдир на аутсорсе) обсуждается отдельно.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- шаг 6: CTA -->
+            <section class="text-center py-8 fade-in">
+                <h2 class="text-3xl font-bold mb-4">Готовы оцифровать бизнес?</h2>
+                <p class="text-slate-600 mb-8 max-w-xl mx-auto">
+                    Оставьте заявку на короткую диагностику. Мы обсудим текущую ситуацию, я предложу архитектуру решения, и вы сразу получите пользу, даже если мы не станем работать дальше.
+                </p>
+                <button onclick="submitForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full shadow-lg transform transition hover:scale-105 text-lg">
+                    Записаться на разбор учета
+                </button>
+                <p class="text-xs text-slate-400 mt-4" id="form-feedback"></p>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Инициализация графика (будет скрыт до переключения)
+        const ctx = document.getElementById('biChart').getContext('2d');
+        const biChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Июнь', 'Июль', 'Август', 'Сентябрь'],
+                datasets: [
+                    {
+                        label: 'Выручка',
+                        data: [12, 19, 15, 22],
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Чистая прибыль',
+                        data: [2, 4, 3, 6],
+                        backgroundColor: '#10b981',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Логика квиза
+        let userProblem = '';
+        function selectProblem(id, problem) {
+            userProblem = problem;
+            
+            // Сбрасываем стили всех карточек
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('sol-' + i).classList.add('hidden');
+                document.getElementById('card-prob-' + i).classList.remove('border-blue-600', 'ring-2', 'ring-blue-100');
+            }
+
+            // Показываем решение в выбранной карточке
+            document.getElementById('sol-' + id).classList.remove('hidden');
+            document.getElementById('card-prob-' + id).classList.add('border-blue-600', 'ring-2', 'ring-blue-100');
+
+            document.getElementById('selected-problem').innerText = problem.toLowerCase();
+            document.getElementById('main-content').classList.remove('hidden-block');
+            
+            // Инициализируем расчет
+            calculateLoss();
+
+            // Даем пользователю секунду прочитать решение, затем скроллим к калькулятору
+            setTimeout(() => {
+                document.getElementById('main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1000);
+        }
+
+        // Логика калькулятора (гипотеза)
+        function calculateLoss() {
+            const rev = parseInt(document.getElementById('revenue').value);
+            const margin = parseInt(document.getElementById('margin').value);
+            const frozen = parseInt(document.getElementById('frozen').value);
+            const days = parseInt(document.getElementById('days').value);
+            
+            document.getElementById('rev-val').innerText = rev;
+            document.getElementById('margin-val').innerText = margin;
+            document.getElementById('frozen-val').innerText = frozen;
+            document.getElementById('days-val').innerText = days;
+
+            const revRubles = rev * 1000000;
+            
+            // Расчет 1: стоимость капитала. Если деньги заморожены, бизнес теряет ставку фондирования (гипотеза 20% годовых)
+            const frozenCapital = revRubles * (frozen / 100);
+            const capitalCostPerDay = (frozenCapital * 0.20) / 365;
+            const lossCapital = Math.round(capitalCostPerDay * days);
+
+            // Расчет 2: упущенная выгода. Теряем условно 5% от возможной прибыли за дни простоя из-за неверных решений
+            const monthlyProfit = revRubles * (margin / 100);
+            const lossMargin = Math.round(monthlyProfit * 0.05 * (days / 30));
+            
+            const totalLoss = lossCapital + lossMargin;
+            
+            document.getElementById('loss-capital').innerText = lossCapital.toLocaleString('ru-RU');
+            document.getElementById('loss-margin').innerText = lossMargin.toLocaleString('ru-RU');
+            document.getElementById('loss-result').innerText = '~ ' + totalLoss.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // Логика переключения видов (Excel -> BI)
+        function toggleView(view) {
+            const btnExcel = document.getElementById('btn-excel');
+            const btnBi = document.getElementById('btn-bi');
+            const viewExcel = document.getElementById('view-excel');
+            const viewBi = document.getElementById('view-bi');
+
+            if (view === 'excel') {
+                btnExcel.classList.replace('bg-transparent', 'bg-white');
+                btnExcel.classList.replace('text-slate-500', 'text-slate-800');
+                btnExcel.classList.add('shadow');
+                
+                btnBi.classList.replace('bg-white', 'bg-transparent');
+                btnBi.classList.replace('text-slate-800', 'text-slate-500');
+                btnBi.classList.remove('shadow');
+
+                viewExcel.classList.remove('hidden-block');
+                viewBi.classList.add('hidden-block');
+            } else {
+                btnBi.classList.replace('bg-transparent', 'bg-white');
+                btnBi.classList.replace('text-slate-500', 'text-slate-800');
+                btnBi.classList.add('shadow');
+                
+                btnExcel.classList.replace('bg-white', 'bg-transparent');
+                btnExcel.classList.replace('text-slate-800', 'text-slate-500');
+                btnExcel.classList.remove('shadow');
+
+                viewBi.classList.remove('hidden-block');
+                viewExcel.classList.add('hidden-block');
+            }
+        }
+
+        // Имитация отправки формы
+        function submitForm() {
+            const btn = document.querySelector('button[onclick="submitForm()"]');
+            btn.innerText = 'Заявка отправлена!';
+            btn.classList.replace('bg-blue-600', 'bg-green-500');
+            btn.classList.replace('hover:bg-blue-700', 'hover:bg-green-600');
+            
+            const total = document.getElementById('tariff-total').innerText;
+            document.getElementById('form-feedback').innerText = 'заявка ушла с пометкой: проблема - "' + userProblem + '", предварительный расчет - ' + total + '.';
+        }
+
+        // Логика разблокировки тарифов
+        function checkReadiness() {
+            const checkboxes = document.querySelectorAll('.ready-cb');
+            const isAllChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            const builder = document.getElementById('tariff-builder');
+            const lockMsg = document.getElementById('lock-message');
+
+            if (isAllChecked) {
+                builder.classList.remove('hidden');
+                lockMsg.classList.add('hidden');
+                // Небольшая задержка для плавного появления
+                setTimeout(() => {
+                    builder.classList.remove('opacity-0');
+                    builder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            } else {
+                builder.classList.add('opacity-0');
+                lockMsg.classList.remove('hidden');
+                setTimeout(() => builder.classList.add('hidden'), 300);
+            }
+        }
+
+        // Логика переключения стилей базовых тарифов
+        function updateTariffUI() {
+            const radios = document.querySelectorAll('input[name="base_tariff"]');
+            radios.forEach(radio => {
+                const label = radio.closest('.tariff-base-label');
+                if (radio.checked) {
+                    label.classList.add('border-blue-500', 'bg-blue-50');
+                    label.classList.remove('border-slate-200');
+                } else {
+                    label.classList.remove('border-blue-500', 'bg-blue-50');
+                    label.classList.add('border-slate-200');
+                }
+            });
+            calculateTotal();
+        }
+
+        // Подсчет итоговой суммы тарифа
+        function calculateTotal() {
+            const baseValue = parseInt(document.querySelector('input[name="base_tariff"]:checked').value);
+            const addons = document.querySelectorAll('.addon-cb:checked');
+            
+            let total = baseValue;
+            addons.forEach(addon => {
+                total += parseInt(addon.value);
+            });
+
+            document.getElementById('tariff-total').innerText = total.toLocaleString('ru-RU') + ' ₽';
+        }
+    </script>
+</body>
+</html>
